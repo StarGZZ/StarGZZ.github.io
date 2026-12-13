@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2B3A8C" />
+      <stop offset="100%" stop-color="#4F46E5" />
+    </linearGradient>
+    <linearGradient id="pageGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#EEF1FF" />
+    </linearGradient>
+    <linearGradient id="foldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C7D2FE" />
+      <stop offset="100%" stop-color="#A5B4FC" />
+    </linearGradient>
+    <linearGradient id="starGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded Square Background -->
+  <rect x="0" y="0" width="320" height="320" rx="68" ry="68" fill="url(#bgGrad)" />
+
+  <!-- Subtle radial glow -->
+  <circle cx="88" cy="76" r="110" fill="#6366F1" opacity="0.22" />
+
+  <!-- Main folded note sheet -->
+  <path d="M84 62 H192 L236 106 V242 C236 251.94 227.94 260 218 260 H102 C92.06 260 84 251.94 84 242 V80 C84 70.06 92.06 62 102 62 Z" fill="url(#pageGrad)" />
+
+  <!-- Folded top-right corner -->
+  <path d="M192 62 V94 C192 100.63 197.37 106 204 106 H236 Z" fill="url(#foldGrad)" />
+
+  <!-- Crisp note lines -->
+  <rect x="108" y="132" width="84" height="12" rx="6" fill="#4F46E5" opacity="0.88" />
+  <rect x="108" y="162" width="102" height="10" rx="5" fill="#94A3B8" opacity="0.55" />
+  <rect x="108" y="186" width="76" height="10" rx="5" fill="#94A3B8" opacity="0.45" />
+  <rect x="108" y="210" width="54" height="10" rx="5" fill="#94A3B8" opacity="0.35" />
+
+  <!-- Four-point star accent -->
+  <path d="M220 176 C222.5 196 227 200.5 247 203 C227 205.5 222.5 210 220 230 C217.5 210 213 205.5 193 203 C213 200.5 217.5 196 220 176 Z" fill="url(#starGrad)" />
+  <circle cx="72" cy="96" r="5" fill="#C7D2FE" opacity="0.7" />
+  <circle cx="248" cy="72" r="4" fill="#FDE68A" opacity="0.85" />
+</svg>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>星屿轻笺 — 个人 Markdown 笔记与专注工作台</title>
+  <meta name="description" content="星屿轻笺是一款面向个人用户的轻量级在线笔记与专注工作台，提供 Markdown 实时预览编辑、番茄专注计时、待办事项管理与本地数据导出功能。" />
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+  <link rel="alternate icon" type="image/png" href="./assets/logo-320.png" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-sidebar-btn" id="mobileSidebarBtn" type="button" aria-label="展开笔记列表" title="笔记列表">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="17" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+        <a class="brand" href="#notes" id="brandHomeLink">
+          <img class="brand-logo" src="./assets/logo.svg" alt="星屿轻笺图标" width="32" height="32" />
+          <div class="brand-text">
+            <span class="brand-name">星屿轻笺</span>
+            <span class="brand-sub">个人轻笔记与专注台</span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="main-nav" aria-label="主工作区导航">
+        <button class="nav-tab is-active" data-tab="notes" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+          </svg>
+          <span>笔记工坊</span>
+        </button>
+        <button class="nav-tab" data-tab="focus" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <polyline points="12 7 12 12 15 14" />
+          </svg>
+          <span>番茄专注</span>
+        </button>
+        <button class="nav-tab" data-tab="tasks" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 11 12 14 22 4" />
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+          </svg>
+          <span>待办清单</span>
+          <span class="nav-badge" id="pendingTaskBadge">0</span>
+        </button>
+      </nav>
+
+      <div class="topbar-right">
+        <button class="ghost-btn" data-modal="about" type="button">产品介绍</button>
+        <button class="icon-btn" id="backupBtn" type="button" title="数据备份与恢复" aria-label="数据备份与恢复">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+        </button>
+        <button class="icon-btn" id="themeToggleBtn" type="button" title="切换深浅主题" aria-label="切换深浅主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace Area -->
+    <main class="workspace">
+      <!-- ==================== TAB 1: NOTES WORKSPACE ==================== -->
+      <section class="tab-panel is-active" id="panel-notes" aria-label="笔记工坊">
+        <div class="notes-layout">
+          <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+          <!-- Left Sidebar -->
+          <aside class="notes-sidebar" id="notesSidebar">
+            <div class="sidebar-header">
+              <button class="primary-btn full-width" id="newNoteBtn" type="button">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                <span>新建轻笺笔记</span>
+              </button>
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <input type="search" id="noteSearchInput" placeholder="搜索笔记标题或正文..." autocomplete="off" />
+              </div>
+              <div class="category-pills" id="categoryPills">
+                <button class="pill is-active" data-category="全部" type="button">全部</button>
+                <button class="pill" data-category="知识笔记" type="button">知识笔记</button>
+                <button class="pill" data-category="灵感随笔" type="button">灵感随笔</button>
+                <button class="pill" data-category="项目记录" type="button">项目记录</button>
+                <button class="pill" data-category="星标收藏" type="button">星标收藏</button>
+              </div>
+            </div>
+            <div class="note-list" id="noteList"></div>
+          </aside>
+
+          <!-- Editor & Preview -->
+          <div class="notes-main">
+            <div class="editor-header">
+              <div class="editor-title-row">
+                <input type="text" id="noteTitleInput" class="note-title-input" placeholder="输入笔记标题..." maxlength="80" />
+                <div class="editor-meta-actions">
+                  <select id="noteCategorySelect" class="select-compact" aria-label="笔记分类">
+                    <option value="知识笔记">知识笔记</option>
+                    <option value="灵感随笔">灵感随笔</option>
+                    <option value="项目记录">项目记录</option>
+                  </select>
+                  <button class="chip-btn" id="pinNoteBtn" type="button" title="置顶 / 星标收藏">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                    </svg>
+                    <span id="pinNoteText">星标</span>
+                  </button>
+                  <div class="segmented" id="viewModeGroup" role="group" aria-label="视图模式">
+                    <button class="seg-btn is-active" data-mode="split" type="button">双栏预览</button>
+                    <button class="seg-btn" data-mode="edit" type="button">纯编辑</button>
+                    <button class="seg-btn" data-mode="preview" type="button">纯阅读</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Markdown Formatting Toolbar -->
+              <div class="md-toolbar">
+                <div class="md-tools-left" id="mdToolbar">
+                  <button class="tool-btn" data-md="h1" type="button" title="一级标题">H1</button>
+                  <button class="tool-btn" data-md="h2" type="button" title="二级标题">H2</button>
+                  <button class="tool-btn" data-md="bold" type="button" title="加粗"><strong>B</strong></button>
+                  <button class="tool-btn" data-md="italic" type="button" title="斜体"><em>I</em></button>
+                  <button class="tool-btn" data-md="code" type="button" title="代码块">&lt;/&gt;</button>
+                  <button class="tool-btn" data-md="quote" type="button" title="引用块">“”</button>
+                  <button class="tool-btn" data-md="task" type="button" title="任务列表">☑ 清单</button>
+                  <button class="tool-btn" data-md="table" type="button" title="插入表格">⊞ 表格</button>
+                  <button class="tool-btn" data-md="hr" type="button" title="分割线">―</button>
+                </div>
+                <div class="md-tools-right">
+                  <button class="chip-btn" id="exportMdBtn" type="button" title="导出为 Markdown 文件">导出 .md</button>
+                  <button class="chip-btn" id="exportHtmlBtn" type="button" title="导出为独立 HTML 页面">导出 .html</button>
+                  <button class="chip-btn danger" id="deleteNoteBtn" type="button" title="删除当前笔记">删除</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="editor-panes mode-split" id="editorPanes">
+              <div class="editor-pane-source">
+                <textarea id="noteContentInput" class="markdown-textarea" placeholder="在此用 Markdown 自由书写灵感、会议纪要或技术笔记..."></textarea>
+              </div>
+              <div class="editor-pane-preview">
+                <article class="markdown-body" id="notePreview"></article>
+              </div>
+            </div>
+
+            <div class="editor-statusbar">
+              <div class="status-left">
+                <span id="wordCountStat">0 字</span>
+                <span class="dot">·</span>
+                <span id="readTimeStat">约 1 分钟阅读</span>
+                <span class="dot">·</span>
+                <span id="saveStateText">已自动保存于本地</span>
+              </div>
+              <div class="status-right">
+                <span id="noteUpdatedAt">--</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: POMODORO FOCUS ==================== -->
+      <section class="tab-panel" id="panel-focus" aria-label="番茄专注">
+        <div class="focus-layout">
+          <div class="focus-card timer-card">
+            <div class="focus-modes" id="focusModeButtons">
+              <button class="pill is-active" data-focus-mode="work" data-minutes="25" type="button">深度专注 25m</button>
+              <button class="pill" data-focus-mode="short" data-minutes="5" type="button">短休恢复 5m</button>
+              <button class="pill" data-focus-mode="long" data-minutes="15" type="button">长休放松 15m</button>
+            </div>
+
+            <div class="timer-ring-wrap">
+              <svg class="timer-svg" viewBox="0 0 240 240" width="240" height="240">
+                <circle class="timer-track" cx="120" cy="120" r="104" />
+                <circle class="timer-progress" id="timerProgressCircle" cx="120" cy="120" r="104" />
+              </svg>
+              <div class="timer-center">
+                <span class="timer-mode-label" id="timerModeLabel">深度专注</span>
+                <div class="timer-display" id="timerDisplay">25:00</div>
+                <span class="timer-hint" id="timerHint">保持呼吸，一次只做一件事</span>
+              </div>
+            </div>
+
+            <div class="focus-bind-row">
+              <label for="focusTaskSelect">关联待办：</label>
+              <select id="focusTaskSelect" class="select-compact">
+                <option value="">自由专注（不绑定具体任务）</option>
+              </select>
+              <label class="custom-min-label" for="customMinutesInput">自定义(分)：</label>
+              <input type="number" id="customMinutesInput" class="input-mini" min="1" max="120" value="25" />
+            </div>
+
+            <div class="timer-controls">
+              <button class="primary-btn lg" id="timerStartPauseBtn" type="button">开始专注</button>
+              <button class="secondary-btn lg" id="timerResetBtn" type="button">重置</button>
+              <button class="chip-btn" id="timerCompleteNowBtn" type="button" title="直接记录本次专注完成">记为完成</button>
+              <label class="sound-toggle">
+                <input type="checkbox" id="soundToggleInput" checked />
+                <span>结束提示音</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="focus-side">
+            <div class="stats-grid">
+              <div class="stat-card">
+                <span class="stat-label">今日完成番茄</span>
+                <strong class="stat-value" id="statTodayCount">0</strong>
+                <span class="stat-unit">个专注周期</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">累计专注时长</span>
+                <strong class="stat-value" id="statTotalMinutes">0</strong>
+                <span class="stat-unit">分钟</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">连续专注记录</span>
+                <strong class="stat-value" id="statStreakDays">1</strong>
+                <span class="stat-unit">天保持节奏</span>
+              </div>
+            </div>
+
+            <div class="focus-card log-card">
+              <div class="card-header">
+                <h3>最近专注记录</h3>
+                <button class="text-btn" id="clearFocusLogBtn" type="button">清空记录</button>
+              </div>
+              <ul class="focus-log-list" id="focusLogList"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: TASKS CHECKLIST ==================== -->
+      <section class="tab-panel" id="panel-tasks" aria-label="待办清单">
+        <div class="tasks-layout">
+          <div class="tasks-card">
+            <div class="tasks-header">
+              <div>
+                <h2>今日待办与行动清单</h2>
+                <p class="muted-text">轻量拆解目标，搭配番茄专注稳步推进每一项计划。</p>
+              </div>
+              <div class="tasks-progress-box">
+                <div class="progress-text">
+                  <span id="tasksProgressLabel">已完成 0 / 0</span>
+                  <strong id="tasksProgressPercent">0%</strong>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill" id="tasksProgressFill" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+
+            <form class="task-add-form" id="taskAddForm">
+              <input type="text" id="taskTitleInput" class="task-input" placeholder="添加一个新的待办任务，按回车快速创建..." maxlength="100" required />
+              <select id="taskPrioritySelect" class="select-compact" aria-label="优先级">
+                <option value="高">高优先级</option>
+                <option value="中" selected>中优先级</option>
+                <option value="低">低优先级</option>
+              </select>
+              <select id="taskTagSelect" class="select-compact" aria-label="分类标签">
+                <option value="工作">工作</option>
+                <option value="学习">学习</option>
+                <option value="生活">生活</option>
+              </select>
+              <button class="primary-btn" type="submit">添加待办</button>
+            </form>
+
+            <div class="tasks-toolbar">
+              <div class="category-pills" id="taskFilterPills">
+                <button class="pill is-active" data-task-filter="all" type="button">全部</button>
+                <button class="pill" data-task-filter="pending" type="button">待完成</button>
+                <button class="pill" data-task-filter="done" type="button">已完成</button>
+              </div>
+              <button class="chip-btn" id="clearDoneTasksBtn" type="button">清理已完成</button>
+            </div>
+
+            <ul class="task-list" id="taskList"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer with Compliance Links -->
+    <footer class="site-footer">
+      <div class="footer-left">
+        <span>© 2026 星屿轻笺 · 个人轻量 Markdown 笔记与专注工作台</span>
+        <!-- 如后续域名完成工信部 ICP 备案，可在此取消注释并填入备案号：
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">浙ICP备XXXXXXXX号-1</a>
+        -->
+      </div>
+      <div class="footer-links">
+        <button class="footer-link-btn" data-modal="about" type="button">产品介绍</button>
+        <button class="footer-link-btn" data-modal="privacy" type="button">隐私政策</button>
+        <button class="footer-link-btn" data-modal="terms" type="button">用户协议</button>
+        <button class="footer-link-btn" data-modal="contact" type="button">联系我们</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Info & Backup Modal -->
+  <div class="modal-backdrop" id="infoModalBackdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+      <div class="modal-header">
+        <h2 id="infoModalTitle">产品介绍</h2>
+        <button class="icon-btn" id="closeModalBtn" type="button" aria-label="关闭弹窗">✕</button>
+      </div>
+      <div class="modal-body" id="infoModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Hidden file input for JSON restore -->
+  <input type="file" id="importBackupInput" accept="application/json,.json" hidden />
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/markdown.js"></script>
+  <script src="./js/store.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
